@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAXBOX // 2042</title>
+<style>
+:root{--cyan:#64f7ff;--blue:#4e7cff;--ink:#dffcff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(circle at 50% 38%,#10265a 0%,#070e28 42%,#02040d 100%);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;text-align:center;padding:10px}
+body:before{content:"";position:fixed;inset:-35%;background-image:linear-gradient(rgba(100,247,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(100,247,255,.045) 1px,transparent 1px);background-size:46px 46px;transform:perspective(650px) rotateX(58deg);transform-origin:center 70%;animation:grid 8s linear infinite}
+@keyframes grid{to{background-position:0 46px,46px 46px}}
+.stars{position:fixed;inset:0;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.5px),radial-gradient(circle,#64f7ff 0 1px,transparent 1.5px);background-size:113px 113px,173px 173px;background-position:0 0,47px 61px;opacity:.18;pointer-events:none}
+.game{position:relative;z-index:1;width:min(94vw,430px);margin:auto}
+.topbar{display:flex;align-items:end;justify-content:space-between;margin-bottom:5px;text-align:left}
+h1{margin:0;font-size:1.55rem;letter-spacing:.16em;text-shadow:0 0 16px rgba(100,247,255,.48)}
+.sector{color:#73baff;font:700 .58rem monospace;letter-spacing:.18em}
+.status{text-align:right}
+.status b{color:var(--cyan);font:700 .72rem monospace}.status span{display:block;color:#8298b5;font:.55rem monospace}
+#player{display:none}
+.hud{display:flex;justify-content:center;gap:8px;margin:5px 0 8px}
+.metric{min-width:120px;padding:5px 10px;border-left:2px solid var(--cyan);background:linear-gradient(90deg,rgba(100,247,255,.12),transparent);text-align:left;color:#8298b5;font:.58rem monospace;letter-spacing:.12em}
+.metric b{display:block;color:#fff;font-size:.9rem}
+canvas{display:block;width:min(94vw,54vh,380px);max-height:68vh;aspect-ratio:300/480;margin:auto;background:#020817;border:1px solid rgba(100,247,255,.55);box-shadow:0 0 35px rgba(78,124,255,.24),inset 0 0 25px rgba(100,247,255,.06);touch-action:none}
+.impact{animation:impact .22s ease-out}@keyframes impact{25%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px)}75%{transform:translate(-2px,-1px)}}
+.pad{display:flex;gap:7px;justify-content:center;margin-top:9px;flex-wrap:wrap}
+button{font:700 .75rem monospace;letter-spacing:.08em;text-transform:uppercase;color:#c9fdff;background:rgba(6,22,46,.88);border:1px solid #3976a9;border-radius:2px;padding:11px 12px;min-width:48px;cursor:pointer;box-shadow:0 0 12px rgba(78,124,255,.12)}
+button:hover{border-color:var(--cyan);background:rgba(12,44,78,.94)}
+button:active{transform:translateY(2px)}
+.rotate{border-color:#7c58c9}.launch{border-color:#d968ff}
+#go{border-color:var(--cyan);color:#fff;box-shadow:0 0 18px rgba(100,247,255,.22)}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-height:720px){.hud{margin:3px 0}.metric{padding:3px 8px}.pad{margin-top:6px}button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main class="game">
+  <header class="topbar">
+    <div><h1>MAXBOX</h1><span class="sector">ORBITAL GRID // SECTOR 2042</span></div>
+    <div class="status"><b>SYS.ONLINE</b><span id="player"></span></div>
+  </header>
+  <div class="hud">
+    <div class="metric">SCORE<b id="s">000000</b></div>
+    <div class="metric">GRID STATUS<b id="m">STANDBY</b></div>
+  </div>
+  <canvas id="c" width="300" height="480" aria-label="Game board"></canvas>
+  <div class="pad">
+    <button data-a="l" aria-label="Move left">◀ Left</button>
+    <button class="rotate" data-a="t" aria-label="Rotate shape">↻ Rotate</button>
+    <button data-a="r" aria-label="Move right">Right ▶</button>
+    <button class="launch" data-a="u">Launch</button>
+    <button id="go">Start</button>
+    <button id="sound" aria-label="Mute sound" aria-pressed="true">Sound</button>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

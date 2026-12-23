@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAXBOX // 2042</title>
+<style>
+:root{--cyan:#64f7ff;--blue:#4e7cff;--pink:#d968ff;--ink:#dffcff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;background:#020712;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+body:before{content:"";position:fixed;inset:-20%;background:radial-gradient(circle at 50% 35%,rgba(43,104,255,.28),transparent 32%),radial-gradient(circle at 72% 68%,rgba(198,75,255,.14),transparent 25%),linear-gradient(rgba(72,204,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(72,204,255,.035) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px;animation:drift 18s linear infinite}
+@keyframes drift{to{transform:translateY(48px)}}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.5px),radial-gradient(circle,#64f7ff 0 1px,transparent 1.5px);background-position:0 0,31px 17px;background-size:97px 97px,137px 137px;opacity:.22}
+.login{position:relative;width:min(90vw,420px);padding:38px 38px 30px;border:1px solid rgba(100,247,255,.42);background:linear-gradient(145deg,rgba(9,19,40,.94),rgba(4,8,22,.94));box-shadow:0 0 70px rgba(78,124,255,.22),inset 0 0 30px rgba(100,247,255,.035);clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+.login:before,.login:after{content:"";position:absolute;width:64px;height:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.login:before{top:0;left:22px}.login:after{right:22px;bottom:0}
+.eyebrow{margin:0 0 8px;color:var(--cyan);font:700 .68rem/1 monospace;letter-spacing:.34em}
+.logo{margin:0;font-size:3.15rem;line-height:.9;letter-spacing:.12em;text-shadow:0 0 18px rgba(100,247,255,.5)}
+.edition{display:inline-block;margin:13px 0 23px;padding:5px 8px;border:1px solid rgba(217,104,255,.5);color:#eac5ff;font:700 .65rem monospace;letter-spacing:.18em}
+.tagline{margin:0 0 22px;color:#91aabe;font-size:.92rem;line-height:1.45}
+label{display:block;margin-bottom:8px;color:#91aabe;font:700 .68rem monospace;letter-spacing:.18em;text-transform:uppercase}
+input{width:100%;padding:14px 15px;border:1px solid #315171;border-radius:0;outline:none;background:rgba(1,7,18,.75);color:#fff;font:600 1.05rem monospace;box-shadow:inset 0 0 16px rgba(78,124,255,.08)}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(100,247,255,.12),inset 0 0 16px rgba(100,247,255,.08)}
+button{width:100%;margin-top:16px;padding:14px;border:1px solid #81fbff;background:linear-gradient(90deg,#3e86ff,#64dfff);color:#001328;font:900 .9rem monospace;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 0 24px rgba(78,124,255,.35);cursor:pointer}
+button:hover{filter:brightness(1.14)}
+.board-wrap{margin-top:25px;padding-top:18px;border-top:1px solid #213952}
+h2{margin:0 0 8px;color:#91aabe;font:700 .68rem monospace;letter-spacing:.18em;text-transform:uppercase}
+ol{margin:0;padding-left:28px;text-align:left;max-height:120px;overflow:auto;color:#dffcff}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main class="login">
+  <p class="eyebrow">ORBITAL GRID // ACCESS</p>
+  <h1 class="logo">MAXBOX</h1>
+  <span class="edition">SECTOR 2042</span>
+  <p class="tagline">Align matter clusters. Stabilize the orbital grid.</p>
+  <label for="name">Pilot identity</label>
+  <input id="name" autocomplete="name" maxlength="20">
+  <button id="enter">Initialize</button>
+  <section class="board-wrap">
+    <h2>Pilot leaderboard</h2>
+    <ol id="board"></ol>
+  </section>
+</main>
+<script src="login.js"></script>
+</body>
+</html>
